@@ -4,6 +4,10 @@ A [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) server implem
 
 This MCP allows AI Agents like Cursor's Composer Agent to automatically read and understand entire codebases at once, making it easier for developers to work with large codebases and for AI assistants to have comprehensive context of a project.
 
+<a href="https://glama.ai/mcp/servers/@DeDeveloper23/codebase-mcp">
+  <img width="380" height="200" src="https://glama.ai/mcp/servers/@DeDeveloper23/codebase-mcp/badge" alt="Codebase MCP server" />
+</a>
+
 ## Features
 
 - 📚 **Codebase Retrieval**: Retrieve the entire codebase as a single text output in different formats (XML, Markdown, Plain)

@@ -2,7 +2,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { execSync } from "child_process";
+import { execFileSync } from "child_process";
 import path from "path";
 import fs from "fs";
 
@@ -32,55 +32,55 @@ server.tool(
       // Prepare options for Repomix
       const workingDir = cwd || process.cwd();
       
-      let command = "npx repomix --output stdout";
+      const args = ["repomix", "--output", "stdout"];
       
       // Add formatting options
       if (format) {
-        command += ` --style ${format}`;
+        args.push("--style", format);
       }
       
       if (includeFileSummary === true) {
-        command += ` --include-file-summary`;
+        args.push("--include-file-summary");
       } else if (includeFileSummary === false) {
-        command += ` --no-include-file-summary`;
+        args.push("--no-include-file-summary");
       }
       
       if (includeDirectoryStructure === true) {
-        command += ` --include-directory-structure`;
+        args.push("--include-directory-structure");
       } else if (includeDirectoryStructure === false) {
-        command += ` --no-include-directory-structure`;
+        args.push("--no-include-directory-structure");
       }
       
       if (removeComments === true) {
-        command += ` --remove-comments`;
+        args.push("--remove-comments");
       } else if (removeComments === false) {
-        command += ` --no-remove-comments`;
+        args.push("--no-remove-comments");
       }
       
       if (removeEmptyLines === true) {
-        command += ` --remove-empty-lines`;
+        args.push("--remove-empty-lines");
       } else if (removeEmptyLines === false) {
-        command += ` --no-remove-empty-lines`;
+        args.push("--no-remove-empty-lines");
       }
       
       if (showLineNumbers === true) {
-        command += ` --show-line-numbers`;
+        args.push("--show-line-numbers");
       } else if (showLineNumbers === false) {
-        command += ` --no-show-line-numbers`;
+        args.push("--no-show-line-numbers");
       }
       
       if (includePatterns) {
-        command += ` --include "${includePatterns}"`;
+        args.push("--include", includePatterns);
       }
       
       if (ignorePatterns) {
-        command += ` --ignore "${ignorePatterns}"`;
+        args.push("--ignore", ignorePatterns);
       }
 
-      console.error(`Running command: ${command}`);
+      console.error(`Running command: npx ${args.join(" ")}`);
       
       // Run Repomix to dump the codebase
-      const output = execSync(command, {
+      const output = execFileSync("npx", args, {
         cwd: workingDir,
         maxBuffer: 1024 * 1024 * 50, // 50MB buffer for large codebases
       }).toString();
@@ -124,55 +124,55 @@ server.tool(
   },
   async ({ repo, format, includeFileSummary, includeDirectoryStructure, removeComments, removeEmptyLines, showLineNumbers, includePatterns, ignorePatterns }) => {
     try {
-      let command = `npx repomix --remote ${repo} --output stdout`;
+      const args = ["repomix", "--remote", repo, "--output", "stdout"];
       
       // Add formatting options
       if (format) {
-        command += ` --style ${format}`;
+        args.push("--style", format);
       }
       
       if (includeFileSummary === true) {
-        command += ` --include-file-summary`;
+        args.push("--include-file-summary");
       } else if (includeFileSummary === false) {
-        command += ` --no-include-file-summary`;
+        args.push("--no-include-file-summary");
       }
       
       if (includeDirectoryStructure === true) {
-        command += ` --include-directory-structure`;
+        args.push("--include-directory-structure");
       } else if (includeDirectoryStructure === false) {
-        command += ` --no-include-directory-structure`;
+        args.push("--no-include-directory-structure");
       }
       
       if (removeComments === true) {
-        command += ` --remove-comments`;
+        args.push("--remove-comments");
       } else if (removeComments === false) {
-        command += ` --no-remove-comments`;
+        args.push("--no-remove-comments");
       }
       
       if (removeEmptyLines === true) {
-        command += ` --remove-empty-lines`;
+        args.push("--remove-empty-lines");
       } else if (removeEmptyLines === false) {
-        command += ` --no-remove-empty-lines`;
+        args.push("--no-remove-empty-lines");
       }
       
       if (showLineNumbers === true) {
-        command += ` --show-line-numbers`;
+        args.push("--show-line-numbers");
       } else if (showLineNumbers === false) {
-        command += ` --no-show-line-numbers`;
+        args.push("--no-show-line-numbers");
       }
       
       if (includePatterns) {
-        command += ` --include "${includePatterns}"`;
+        args.push("--include", includePatterns);
       }
       
       if (ignorePatterns) {
-        command += ` --ignore "${ignorePatterns}"`;
+        args.push("--ignore", ignorePatterns);
       }
 
-      console.error(`Running command: ${command}`);
+      console.error(`Running command: npx ${args.join(" ")}`);
       
       // Run Repomix to dump the codebase
-      const output = execSync(command, {
+      const output = execFileSync("npx", args, {
         maxBuffer: 1024 * 1024 * 50, // 50MB buffer for large codebases
       }).toString();
 
@@ -220,55 +220,55 @@ server.tool(
       const workingDir = cwd || process.cwd();
       const outputPath = path.isAbsolute(outputFile) ? outputFile : path.join(workingDir, outputFile);
       
-      let command = `npx repomix --output "${outputPath}"`;
+      const args = ["repomix", "--output", outputPath];
       
       // Add formatting options
       if (format) {
-        command += ` --style ${format}`;
+        args.push("--style", format);
       }
       
       if (includeFileSummary === true) {
-        command += ` --include-file-summary`;
+        args.push("--include-file-summary");
       } else if (includeFileSummary === false) {
-        command += ` --no-include-file-summary`;
+        args.push("--no-include-file-summary");
       }
       
       if (includeDirectoryStructure === true) {
-        command += ` --include-directory-structure`;
+        args.push("--include-directory-structure");
       } else if (includeDirectoryStructure === false) {
-        command += ` --no-include-directory-structure`;
+        args.push("--no-include-directory-structure");
       }
       
       if (removeComments === true) {
-        command += ` --remove-comments`;
+        args.push("--remove-comments");
       } else if (removeComments === false) {
-        command += ` --no-remove-comments`;
+        args.push("--no-remove-comments");
       }
       
       if (removeEmptyLines === true) {
-        command += ` --remove-empty-lines`;
+        args.push("--remove-empty-lines");
       } else if (removeEmptyLines === false) {
-        command += ` --no-remove-empty-lines`;
+        args.push("--no-remove-empty-lines"); 
       }
       
       if (showLineNumbers === true) {
-        command += ` --show-line-numbers`;
+        args.push("--show-line-numbers");
       } else if (showLineNumbers === false) {
-        command += ` --no-show-line-numbers`;
+        args.push("--no-show-line-numbers");
       }
       
       if (includePatterns) {
-        command += ` --include "${includePatterns}"`;
+        args.push("--include", includePatterns);
       }
       
       if (ignorePatterns) {
-        command += ` --ignore "${ignorePatterns}"`;
+        args.push("--ignore", ignorePatterns);
       }
 
-      console.error(`Running command: ${command}`);
+      console.error(`Running command: npx ${args.join(" ")}`);
       
       // Run Repomix to save the codebase to a file
-      execSync(command, {
+      execFileSync("npx", args, {
         cwd: workingDir,
         maxBuffer: 1024 * 1024 * 50, // 50MB buffer for large codebases
       });
